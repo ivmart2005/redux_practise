@@ -5,10 +5,10 @@ import type { Product } from "../products/types";
 
 export const Cart = () => {
   const dispatch = useDispatch();
-  const { cart, products, totalPrice } = useSelector((state: RootState) => state.products);
+  const { cart, items, totalPrice } = useSelector((state: RootState) => state.products);
 
   const cartItems = cart.map(item => {
-    const product = products.find((p: Product) => p.id === item.productId);
+    const product = items.find((p: Product) => p.id === item.productId);
     return { ...product, quantity: item.quantity };
   }).filter(item => item.id !== undefined);
 

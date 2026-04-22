@@ -1,15 +1,15 @@
 import type { Product, CartItem, ProductAction } from "./types";
 
 interface ProductsState {
-    products: Product[];
+    items: Product[];
     cart: CartItem[];
     totalPrice: number;
-    isLoading: Boolean;
-    error: Boolean;
+    isLoading: boolean;
+    error: boolean;
 }
 
 const initialState: ProductsState = {
-    products: [],
+    items: [],
     cart: [],
     totalPrice: 0,
     isLoading: false,
@@ -21,13 +21,13 @@ export const productsReducer = (state = initialState, action: ProductAction) => 
         case "FETCH_PRODUCTS_REQUEST":
             return {...state, isLoading: true, error: false};
         case "FETCH_PRODUCTS_SUCCESS":
-            return {...state, isLoading: false, products: action.payload};
+            return {...state, isLoading: false, items: action.payload};
         case "FETCH_PRODUCTS_FAILURE":
             return {...state, isLoading: false, error: true};
 
         case "ADD_TO_CART": {
             const productId = action.payload;
-            const product = state.products.find(product => product.id === productId);
+            const product = state.items.find(product => product.id === productId);
             if (!product)
                 return state;
 
@@ -49,7 +49,7 @@ export const productsReducer = (state = initialState, action: ProductAction) => 
         
         case "UNADD_ONE_FROM_CART": {
             const productId = action.payload;
-            const product = state.products.find(p => p.id === productId);
+            const product = state.items.find(p => p.id === productId);
             const cartItem = state.cart.find(item => item.productId === productId);
             if (!product || !cartItem)
                 return state;

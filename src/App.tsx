@@ -12,7 +12,7 @@ import type { Product } from "./features/products/types";
 export default function App() {
   const [view, setView] = useState<"catalog" | "cart">("catalog");
   const dispatch = useDispatch<AppDispatch>();
-  const {products} = useSelector((state: RootState) => state.products);
+  const {items} = useSelector((state: RootState) => state.products);
 
   useEffect(() => {
     dispatch(fetchProducts());
@@ -35,7 +35,7 @@ export default function App() {
             <>
               <h1 className={styles.header_1}>Каталог</h1>
               <ul className={styles.products_list}>
-                {products.map((p: Product) => (
+                {items.map((p: Product) => (
                   <ProductCard
                     key={p.id}
                     product={p}
