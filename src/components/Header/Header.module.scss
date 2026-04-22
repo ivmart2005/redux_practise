@@ -4,7 +4,9 @@
   padding: 16px 0;
   position: sticky;
   top: 0;
-  z-index: 100;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
 
   .container {
     max-width: 1400px;
@@ -14,11 +16,14 @@
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    box-sizing: border-box;
   }
 
   .logo {
     font-weight: 700;
     font-size: 24px;
+    cursor: pointer;
+    animation: pulse 2s infinite ease-in-out;
   }
 
   .cartInfo {
@@ -48,7 +53,7 @@
     }
   }
 
-@media (max-width: 500px) {
+  @media (max-width: 500px) {
     .navLinkCatalog,
     .cartInfo .total {
       display: none;
