@@ -13,7 +13,7 @@ export default function App() {
   const [view, setView] = useState<"catalog" | "cart">("catalog");
   const dispatch = useDispatch<AppDispatch>();
   const {items} = useSelector((state: RootState) => state.products);
-
+  
   useEffect(() => {
     dispatch(fetchProducts());
   }, [dispatch]);
@@ -25,6 +25,7 @@ export default function App() {
   const unaddOneFromCart = (id: number) => {
     dispatch({type: "UNADD_ONE_FROM_CART", payload: id});
   };
+  console.log(items);
 
   return (
     <>
